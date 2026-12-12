@@ -55,13 +55,6 @@ const $=s=>document.querySelector(s);
   const go=d=>{idx=((idx+d)%n+n)%n;render();};
   const user=d=>{go(d);clearInterval(timer);timer=setInterval(()=>go(1),5500);};
   addEventListener('keydown',e=>{if(e.key==='ArrowRight')user(1);if(e.key==='ArrowLeft')user(-1);});
-  let sx=null,target=null;
-  stack.addEventListener('pointerup',e=>{
-    if(sx===null)return;const d=e.clientX-sx;sx=null;
-    if(Math.abs(d)>40)user(d<0?1:-1);
-    else{const o=target?+target.dataset.o:0;user(o||1);}
-  });
-  stack.addEventListener('pointercancel',()=>sx=null);
   render();timer=setInterval(()=>go(1),5500);
 })();
 
