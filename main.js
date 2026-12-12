@@ -54,8 +54,6 @@ const $=s=>document.querySelector(s);
   }
   const go=d=>{idx=((idx+d)%n+n)%n;render();};
   const user=d=>{go(d);clearInterval(timer);timer=setInterval(()=>go(1),5500);};
-  $('#nextImg').onclick=()=>user(1);
-  $('#prevImg').onclick=()=>user(-1);
   addEventListener('keydown',e=>{if(e.key==='ArrowRight')user(1);if(e.key==='ArrowLeft')user(-1);});
   let sx=null,target=null;
   stack.addEventListener('pointerdown',e=>{sx=e.clientX;target=e.target.closest('.polaroid');});
