@@ -56,7 +56,6 @@ const $=s=>document.querySelector(s);
   const user=d=>{go(d);clearInterval(timer);timer=setInterval(()=>go(1),5500);};
   addEventListener('keydown',e=>{if(e.key==='ArrowRight')user(1);if(e.key==='ArrowLeft')user(-1);});
   let sx=null,target=null;
-  stack.addEventListener('pointerdown',e=>{sx=e.clientX;target=e.target.closest('.polaroid');});
   stack.addEventListener('pointerup',e=>{
     if(sx===null)return;const d=e.clientX-sx;sx=null;
     if(Math.abs(d)>40)user(d<0?1:-1);
