@@ -50,11 +50,7 @@ const $=s=>document.querySelector(s);
       c.style.transform=`translateX(${o*62}%) translateZ(${-a*170}px) rotateY(${-o*42}deg) rotateZ(${o*2}deg)`;
       c.dataset.o=o;
     });
-    count.textContent=`${idx+1} / ${n}`;
   }
-  const go=d=>{idx=((idx+d)%n+n)%n;render();};
-  const user=d=>{go(d);clearInterval(timer);timer=setInterval(()=>go(1),5500);};
-  addEventListener('keydown',e=>{if(e.key==='ArrowRight')user(1);if(e.key==='ArrowLeft')user(-1);});
   render();timer=setInterval(()=>go(1),5500);
 })();
 
